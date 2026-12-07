@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../providers/hymn_provider.dart';
 import '../widgets/hymn_tile.dart';
+import 'reader_screen.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -42,7 +43,12 @@ class HomeScreen extends StatelessWidget {
         return HymnTile(
           hymn: hymn,
           onTap: () {
-            // L'écran de lecture sera branché à l'étape 4
+            Navigator.of(context).push(
+              MaterialPageRoute(
+                builder: (_) =>
+                    ReaderScreen(hymns: provider.hymns, initialIndex: index),
+              ),
+            );
           },
         );
       },
