@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+
+echo "🔍 Vérification Dart format & analyze..."
+
+if find lib test -name "*.dart" 2>/dev/null | grep -q .; then
+  dart format --output=none --set-exit-if-changed lib/ test/
+  if [ $? -ne 0 ]; then
+    echo "🚫 Code non formaté. Lance 'dart format .' avant de commiter."
+    exit 1
+  fi
+
+  flutter analyze --no-fatal-infos
+  if [ $? -ne 0 ]; then
+    echo "🚫 Erreurs détectées par 'flutter analyze'. Corrige-les avant de commiter."
+    exit 1
+  fi
+fi
+
+echo "✅ Vérifications OK !"
+exit 0

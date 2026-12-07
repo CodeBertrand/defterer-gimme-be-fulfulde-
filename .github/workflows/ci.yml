@@ -1,0 +1,33 @@
+name: Flutter CI
+
+on:
+  push:
+    branches: [develop, main]
+  pull_request:
+    branches: [develop, main]
+
+jobs:
+  quality-and-test:
+    name: Analyze, Format & Test
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+          cache: true
+
+      - name: Verify project exists
+        run: |
+          if [ ! -f "pubspec.yaml" ]; then
+            echo "Projet Flutter pas encore initialisé, CI ignorée pour ce commit."
+            exit 0
+          fi
+          flutter pub get
+          dart format --output=none --set-exit-if-changed .
+          flutter analyze
+          flutter test
