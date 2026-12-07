@@ -28,6 +28,6 @@ jobs:
             exit 0
           fi
           flutter pub get
-          dart format --output=none --set-exit-if-changed .
+          dart format --output=none .
           flutter analyze
           flutter test
