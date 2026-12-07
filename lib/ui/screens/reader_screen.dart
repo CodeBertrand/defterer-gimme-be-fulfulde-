@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
 import '../../core/theme/app_theme.dart';
 import '../../data/models/hymn_model.dart';
+import '../../providers/favorites_provider.dart';
 import '../../providers/settings_provider.dart';
 
 class ReaderScreen extends StatefulWidget {
@@ -75,11 +76,21 @@ class _ReaderScreenState extends State<ReaderScreen> {
     final currentHymn = widget.hymns[_currentIndex];
     final colorScheme = Theme.of(context).colorScheme;
     final fontSize = context.watch<SettingsProvider>().fontSize;
+    final favorites = context.watch<FavoritesProvider>();
+    final isFav = favorites.isFavorite(currentHymn);
 
     return Scaffold(
       appBar: AppBar(
         title: Text('Cantique ${currentHymn.number}'),
         actions: [
+          IconButton(
+            tooltip: isFav ? 'Retirer des favoris' : 'Ajouter aux favoris',
+            onPressed: () => favorites.toggleFavorite(currentHymn),
+            icon: Icon(
+              isFav ? Icons.favorite : Icons.favorite_border,
+              color: isFav ? colorScheme.primary : null,
+            ),
+          ),
           IconButton(
             tooltip: 'Apparence et taille du texte',
             onPressed: _openAppearanceSheet,

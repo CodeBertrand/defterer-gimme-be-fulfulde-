@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'core/theme/app_theme.dart';
+import 'providers/favorites_provider.dart';
 import 'providers/hymn_provider.dart';
 import 'providers/settings_provider.dart';
 import 'ui/screens/main_shell.dart';
@@ -19,6 +20,9 @@ class DeftereGimmeApp extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => HymnProvider()..loadHymns()),
         ChangeNotifierProvider(
           create: (_) => SettingsProvider()..loadSettings(),
+        ),
+        ChangeNotifierProvider(
+          create: (_) => FavoritesProvider()..loadFavorites(),
         ),
       ],
       child: Consumer<SettingsProvider>(
