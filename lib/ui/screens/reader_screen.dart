@@ -135,7 +135,7 @@ class _ReaderScreenState extends State<ReaderScreen> {
     double fontSize,
   ) {
     return SingleChildScrollView(
-      padding: const EdgeInsets.fromLTRB(20, 16, 20, 40),
+      padding: const EdgeInsets.fromLTRB(20, 16, 20, 48),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -145,7 +145,7 @@ class _ReaderScreenState extends State<ReaderScreen> {
               context,
             ).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold),
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: 10),
           Wrap(
             spacing: 8,
             runSpacing: 6,
@@ -165,10 +165,10 @@ class _ReaderScreenState extends State<ReaderScreen> {
           const Divider(height: 32),
           for (final stanza in hymn.stanzas) ...[
             _buildStanza(stanza, colorScheme, fontSize),
-            const SizedBox(height: 20),
+            const SizedBox(height: 24),
             if (stanza.number == 1 && hymn.chorus != null) ...[
               _buildChorus(hymn.chorus!, colorScheme, fontSize),
-              const SizedBox(height: 20),
+              const SizedBox(height: 24),
             ],
           ],
         ],
@@ -177,68 +177,86 @@ class _ReaderScreenState extends State<ReaderScreen> {
   }
 
   Widget _buildStanza(Stanza stanza, ColorScheme colorScheme, double fontSize) {
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Container(
-          width: 28,
-          height: 28,
-          alignment: Alignment.center,
-          margin: const EdgeInsets.only(top: 2, right: 12),
-          decoration: BoxDecoration(
-            color: colorScheme.primaryContainer,
-            shape: BoxShape.circle,
-          ),
-          child: Text(
-            '${stanza.number}',
-            style: TextStyle(
-              fontWeight: FontWeight.bold,
-              fontSize: 13,
-              color: colorScheme.onPrimaryContainer,
+    return IntrinsicHeight(
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          SizedBox(
+            width: 28,
+            child: Column(
+              children: [
+                Container(
+                  width: 26,
+                  height: 26,
+                  alignment: Alignment.center,
+                  margin: const EdgeInsets.only(top: 3),
+                  decoration: BoxDecoration(
+                    color: colorScheme.primary,
+                    shape: BoxShape.circle,
+                  ),
+                  child: Text(
+                    '${stanza.number}',
+                    style: const TextStyle(
+                      fontWeight: FontWeight.w700,
+                      fontSize: 13,
+                      color: Colors.white,
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 6),
+                Expanded(
+                  child: Container(
+                    width: 1.5,
+                    decoration: BoxDecoration(
+                      color: colorScheme.primary.withValues(alpha: 0.35),
+                      borderRadius: BorderRadius.circular(1),
+                    ),
+                  ),
+                ),
+              ],
             ),
           ),
-        ),
-        Expanded(
-          child: Text(
-            stanza.text,
-            style: TextStyle(fontSize: fontSize, height: 1.6),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Text(
+              stanza.text,
+              style: TextStyle(fontSize: fontSize, height: 1.65),
+            ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 
   Widget _buildChorus(String chorus, ColorScheme colorScheme, double fontSize) {
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: colorScheme.surfaceContainerHighest.withValues(alpha: 0.6),
-        borderRadius: BorderRadius.circular(12),
-        border: Border(left: BorderSide(color: colorScheme.primary, width: 4)),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            'Refrain',
-            style: TextStyle(
-              fontSize: 13,
-              fontWeight: FontWeight.bold,
-              letterSpacing: 0.5,
-              color: colorScheme.primary,
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+      child: SizedBox(
+        width: double.infinity,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            Text(
+              'REFRAIN',
+              style: TextStyle(
+                fontSize: 11,
+                fontWeight: FontWeight.w700,
+                letterSpacing: 1.5,
+                color: colorScheme.primary,
+              ),
             ),
-          ),
-          const SizedBox(height: 6),
-          Text(
-            chorus,
-            style: TextStyle(
-              fontSize: fontSize,
-              fontStyle: FontStyle.italic,
-              height: 1.6,
+            const SizedBox(height: 8),
+            Text(
+              chorus,
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: fontSize,
+                fontStyle: FontStyle.italic,
+                height: 1.65,
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

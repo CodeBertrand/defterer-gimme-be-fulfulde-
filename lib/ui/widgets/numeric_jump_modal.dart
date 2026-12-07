@@ -81,6 +81,20 @@ class _NumericJumpModalState extends State<NumericJumpModal> {
               ),
             ),
             SegmentedButton<JumpNumberMode>(
+              style: ButtonStyle(
+                backgroundColor: WidgetStateProperty.resolveWith((states) {
+                  if (states.contains(WidgetState.selected)) {
+                    return colorScheme.primary;
+                  }
+                  return null;
+                }),
+                foregroundColor: WidgetStateProperty.resolveWith((states) {
+                  if (states.contains(WidgetState.selected)) {
+                    return Colors.white;
+                  }
+                  return colorScheme.onSurface;
+                }),
+              ),
               segments: const [
                 ButtonSegment(
                   value: JumpNumberMode.fulfulde,
@@ -101,10 +115,10 @@ class _NumericJumpModalState extends State<NumericJumpModal> {
             const SizedBox(height: 14),
             Container(
               width: double.infinity,
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
               decoration: BoxDecoration(
                 color: colorScheme.surfaceContainerHighest.withValues(
-                  alpha: 0.6,
+                  alpha: 0.7,
                 ),
                 borderRadius: BorderRadius.circular(14),
               ),
@@ -169,6 +183,8 @@ class _NumericJumpModalState extends State<NumericJumpModal> {
                     child: FilledButton(
                       onPressed: matchingHymn != null ? _onSubmit : null,
                       style: FilledButton.styleFrom(
+                        backgroundColor: colorScheme.primary,
+                        foregroundColor: Colors.white,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(12),
                         ),
