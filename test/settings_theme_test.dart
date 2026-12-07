@@ -4,6 +4,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+Future<void> _pumpApp(WidgetTester tester) async {
+  await tester.pumpWidget(const DeftereGimmeApp());
+  await tester.runAsync(() async {
+    await Future<void>.delayed(const Duration(milliseconds: 50));
+  });
+  await tester.pumpAndSettle();
+}
+
 void main() {
   setUp(() {
     SharedPreferences.setMockInitialValues({});
@@ -12,8 +20,7 @@ void main() {
   testWidgets('Settings adjust font size and switch reading theme', (
     WidgetTester tester,
   ) async {
-    await tester.pumpWidget(const DeftereGimmeApp());
-    await tester.pumpAndSettle();
+    await _pumpApp(tester);
 
     await tester.tap(find.byIcon(Icons.settings_outlined));
     await tester.pumpAndSettle();
