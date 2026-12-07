@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/theme/app_theme.dart';
 import '../../data/models/hymn_model.dart';
 
 class HymnTile extends StatelessWidget {
@@ -6,6 +7,7 @@ class HymnTile extends StatelessWidget {
   final String? matchingSnippet;
   final bool isFavorite;
   final VoidCallback? onTap;
+  final VoidCallback? onFavoriteToggle;
 
   const HymnTile({
     super.key,
@@ -13,80 +15,82 @@ class HymnTile extends StatelessWidget {
     this.matchingSnippet,
     this.isFavorite = false,
     this.onTap,
+    this.onFavoriteToggle,
   });
 
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
-    final badgeStart = colorScheme.primary;
-    final badgeEnd = Color.lerp(colorScheme.primary, Colors.black, 0.28)!;
+    final subtitleText = matchingSnippet != null
+        ? '« $matchingSnippet »'
+        : hymn.category;
 
-    return ListTile(
+    return InkWell(
       onTap: onTap,
-      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 7),
-      leading: Container(
-        width: 46,
-        height: 46,
-        alignment: Alignment.center,
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [badgeStart, badgeEnd],
-          ),
-          borderRadius: BorderRadius.circular(12),
-          boxShadow: [
-            BoxShadow(
-              color: badgeStart.withValues(alpha: 0.25),
-              blurRadius: 6,
-              offset: const Offset(0, 2),
-            ),
-          ],
-        ),
-        child: Text(
-          hymn.number,
-          style: const TextStyle(
-            fontWeight: FontWeight.w700,
-            fontSize: 16,
-            color: Colors.white,
-          ),
-        ),
-      ),
-      title: Text(
-        hymn.title,
-        style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 16),
-      ),
-      subtitle: Padding(
-        padding: const EdgeInsets.only(top: 3),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            Text(
-              hymn.category,
-              style: TextStyle(
-                fontSize: 13,
-                color: colorScheme.onSurfaceVariant,
-              ),
-            ),
-            if (matchingSnippet != null) ...[
-              const SizedBox(height: 2),
-              Text(
-                '« $matchingSnippet »',
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  fontSize: 12,
-                  fontStyle: FontStyle.italic,
-                  color: colorScheme.primary,
+            SizedBox(
+              width: 34,
+              child: Text(
+                hymn.number,
+                style: AppTheme.serifStyle(
+                  fontSize: 19,
+                  fontWeight: FontWeight.w700,
+                  color: colorScheme.secondary,
                 ),
               ),
-            ],
+            ),
+            const SizedBox(width: 8),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    hymn.title,
+                    style: AppTheme.serifStyle(
+                      fontSize: 17,
+                      fontWeight: FontWeight.w600,
+                      color: colorScheme.onSurface,
+                      height: 1.3,
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    subtitleText,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTheme.serifStyle(
+                      fontSize: 13.5,
+                      fontStyle: FontStyle.italic,
+                      color: matchingSnippet != null
+                          ? colorScheme.secondary
+                          : colorScheme.onSurfaceVariant,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(width: 8),
+            IconButton(
+              onPressed: onFavoriteToggle,
+              visualDensity: VisualDensity.compact,
+              tooltip: isFavorite
+                  ? 'Retirer des favoris'
+                  : 'Ajouter aux favoris',
+              icon: Icon(
+                isFavorite ? Icons.favorite : Icons.favorite_border,
+                size: 20,
+                color: isFavorite
+                    ? const Color(0xFFB83B3B)
+                    : colorScheme.onSurfaceVariant.withValues(alpha: 0.65),
+              ),
+            ),
           ],
         ),
       ),
-      trailing: isFavorite
-          ? Icon(Icons.favorite, size: 18, color: colorScheme.primary)
-          : null,
     );
   }
 }

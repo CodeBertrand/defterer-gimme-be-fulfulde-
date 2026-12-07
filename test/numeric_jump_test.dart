@@ -10,7 +10,7 @@ void main() {
     await tester.pumpWidget(const DeftereGimmeApp());
     await tester.pumpAndSettle();
 
-    // Ouvrir le pavé numérique via le FAB
+    // Ouvrir le pavé numérique
     await tester.tap(find.byIcon(Icons.dialpad));
     await tester.pumpAndSettle();
 
@@ -27,6 +27,7 @@ void main() {
     await tester.tap(find.text('Ouvrir'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Cantique 2'), findsOneWidget);
+    expect(find.text('Cantiques'), findsOneWidget);
+    expect(find.text('Mawnine Allah, Tagɗo men'), findsOneWidget);
   });
 }

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/theme/app_theme.dart';
 import '../../data/models/hymn_model.dart';
 import '../screens/reader_screen.dart';
 
@@ -81,20 +82,6 @@ class _NumericJumpModalState extends State<NumericJumpModal> {
               ),
             ),
             SegmentedButton<JumpNumberMode>(
-              style: ButtonStyle(
-                backgroundColor: WidgetStateProperty.resolveWith((states) {
-                  if (states.contains(WidgetState.selected)) {
-                    return colorScheme.primary;
-                  }
-                  return null;
-                }),
-                foregroundColor: WidgetStateProperty.resolveWith((states) {
-                  if (states.contains(WidgetState.selected)) {
-                    return Colors.white;
-                  }
-                  return colorScheme.onSurface;
-                }),
-              ),
               segments: const [
                 ButtonSegment(
                   value: JumpNumberMode.fulfulde,
@@ -117,17 +104,18 @@ class _NumericJumpModalState extends State<NumericJumpModal> {
               width: double.infinity,
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
               decoration: BoxDecoration(
-                color: colorScheme.surfaceContainerHighest.withValues(
-                  alpha: 0.7,
-                ),
+                color: colorScheme.surfaceContainerHighest,
                 borderRadius: BorderRadius.circular(14),
+                border: Border.all(color: colorScheme.outlineVariant),
               ),
               child: Column(
                 children: [
                   Text(
                     _input.isEmpty ? '#---' : '#$_input',
-                    style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                      fontWeight: FontWeight.bold,
+                    style: AppTheme.serifStyle(
+                      fontSize: 30,
+                      fontWeight: FontWeight.w700,
+                      color: colorScheme.secondary,
                       letterSpacing: 1.5,
                     ),
                   ),
@@ -136,15 +124,16 @@ class _NumericJumpModalState extends State<NumericJumpModal> {
                     _previewLabel(matchingHymn),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontSize: 13,
+                    style: AppTheme.serifStyle(
+                      fontSize: 14,
+                      fontStyle: FontStyle.italic,
                       fontWeight: matchingHymn != null
                           ? FontWeight.w600
                           : FontWeight.normal,
                       color: _input.isEmpty
                           ? colorScheme.onSurfaceVariant
                           : (matchingHymn != null
-                                ? colorScheme.primary
+                                ? colorScheme.onSurface
                                 : colorScheme.error),
                     ),
                   ),
@@ -166,6 +155,7 @@ class _NumericJumpModalState extends State<NumericJumpModal> {
                     child: OutlinedButton(
                       onPressed: _input.isNotEmpty ? _onBackspace : null,
                       style: OutlinedButton.styleFrom(
+                        side: BorderSide(color: colorScheme.outlineVariant),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(12),
                         ),
@@ -183,8 +173,6 @@ class _NumericJumpModalState extends State<NumericJumpModal> {
                     child: FilledButton(
                       onPressed: matchingHymn != null ? _onSubmit : null,
                       style: FilledButton.styleFrom(
-                        backgroundColor: colorScheme.primary,
-                        foregroundColor: Colors.white,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(12),
                         ),
@@ -229,19 +217,21 @@ class _NumericJumpModalState extends State<NumericJumpModal> {
   Widget _buildDigitButton(String digit, ColorScheme colorScheme) {
     return SizedBox(
       height: 52,
-      child: FilledButton.tonal(
+      child: OutlinedButton(
         onPressed: () => _onDigitPressed(digit),
-        style: FilledButton.styleFrom(
+        style: OutlinedButton.styleFrom(
+          backgroundColor: colorScheme.surfaceContainerHighest,
+          side: BorderSide(color: colorScheme.outlineVariant),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(12),
           ),
         ),
         child: Text(
           digit,
-          style: TextStyle(
+          style: AppTheme.serifStyle(
             fontSize: 22,
-            fontWeight: FontWeight.bold,
-            color: colorScheme.onSecondaryContainer,
+            fontWeight: FontWeight.w700,
+            color: colorScheme.onSurface,
           ),
         ),
       ),

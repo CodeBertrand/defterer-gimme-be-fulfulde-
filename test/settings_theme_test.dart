@@ -9,29 +9,26 @@ void main() {
     SharedPreferences.setMockInitialValues({});
   });
 
-  testWidgets('Settings and reader adjust font size and switch reading theme', (
+  testWidgets('Settings adjust font size and switch reading theme', (
     WidgetTester tester,
   ) async {
     await tester.pumpWidget(const DeftereGimmeApp());
     await tester.pumpAndSettle();
 
-    // Aller dans Paramètres
-    await tester.tap(find.text('Paramètres'));
+    await tester.tap(find.byIcon(Icons.settings_outlined));
     await tester.pumpAndSettle();
 
     expect(find.text('Taille de police (18 pt)'), findsOneWidget);
 
-    // Augmenter la taille de police
     await tester.tap(find.text('A+'));
     await tester.pumpAndSettle();
 
     expect(find.text('Taille de police (20 pt)'), findsOneWidget);
 
-    // Basculer en mode Sépia
     await tester.tap(find.text('Sépia'));
     await tester.pumpAndSettle();
 
     final context = tester.element(find.byType(SettingsScreen));
-    expect(Theme.of(context).scaffoldBackgroundColor, const Color(0xFFF6EFE0));
+    expect(Theme.of(context).scaffoldBackgroundColor, const Color(0xFFF2E9D8));
   });
 }

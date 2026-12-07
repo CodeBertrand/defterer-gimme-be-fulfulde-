@@ -8,7 +8,7 @@ void main() {
     SharedPreferences.setMockInitialValues({});
   });
 
-  testWidgets('User can favorite a hymn and view it in Favorites tab', (
+  testWidgets('User can favorite a hymn and view it in Favorites filter', (
     WidgetTester tester,
   ) async {
     await tester.pumpWidget(const DeftereGimmeApp());
@@ -24,15 +24,15 @@ void main() {
 
     expect(find.byIcon(Icons.favorite), findsOneWidget);
 
-    // Revenir en arrière
-    await tester.pageBack();
+    // Revenir à la liste via le bouton retour éditorial
+    await tester.tap(find.text('Cantiques'));
     await tester.pumpAndSettle();
 
-    // Aller dans l'onglet Favoris
-    await tester.tap(find.text('Favoris'));
+    // Filtrer sur les Favoris via la pilule
+    await tester.tap(find.text('Favoris (1)'));
     await tester.pumpAndSettle();
 
     expect(find.text('Ceniiɗo, Ceniiɗo, Ceniiɗo'), findsOneWidget);
-    expect(find.text('Aucun cantique favori'), findsNothing);
+    expect(find.text('Mawnine Allah, Tagɗo men'), findsNothing);
   });
 }

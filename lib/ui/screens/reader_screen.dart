@@ -51,19 +51,10 @@ class _ReaderScreenState extends State<ReaderScreen> {
     }
   }
 
-  void _goToPage(int index) {
-    if (index >= 0 && index < widget.hymns.length) {
-      _pageController.animateToPage(
-        index,
-        duration: const Duration(milliseconds: 250),
-        curve: Curves.easeInOut,
-      );
-    }
-  }
-
   void _openAppearanceSheet() {
     showModalBottomSheet<void>(
       context: context,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
@@ -81,35 +72,38 @@ class _ReaderScreenState extends State<ReaderScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text('Cantique ${currentHymn.number}'),
+        leadingWidth: 116,
+        leading: TextButton.icon(
+          onPressed: () => Navigator.of(context).pop(),
+          icon: Icon(
+            Icons.chevron_left,
+            size: 22,
+            color: colorScheme.onSurfaceVariant,
+          ),
+          label: Text(
+            'Cantiques',
+            style: AppTheme.serifStyle(
+              fontSize: 15,
+              color: colorScheme.onSurfaceVariant,
+            ),
+          ),
+        ),
         actions: [
+          IconButton(
+            tooltip: 'Apparence et taille du texte',
+            onPressed: _openAppearanceSheet,
+            icon: const Icon(Icons.text_fields, size: 21),
+          ),
           IconButton(
             tooltip: isFav ? 'Retirer des favoris' : 'Ajouter aux favoris',
             onPressed: () => favorites.toggleFavorite(currentHymn),
             icon: Icon(
               isFav ? Icons.favorite : Icons.favorite_border,
-              color: isFav ? colorScheme.primary : null,
+              size: 21,
+              color: isFav ? const Color(0xFFB83B3B) : null,
             ),
           ),
-          IconButton(
-            tooltip: 'Apparence et taille du texte',
-            onPressed: _openAppearanceSheet,
-            icon: const Icon(Icons.text_fields),
-          ),
-          IconButton(
-            tooltip: 'Cantique précédent',
-            onPressed: _currentIndex > 0
-                ? () => _goToPage(_currentIndex - 1)
-                : null,
-            icon: const Icon(Icons.chevron_left),
-          ),
-          IconButton(
-            tooltip: 'Cantique suivant',
-            onPressed: _currentIndex < widget.hymns.length - 1
-                ? () => _goToPage(_currentIndex + 1)
-                : null,
-            icon: const Icon(Icons.chevron_right),
-          ),
+          const SizedBox(width: 6),
         ],
       ),
       body: PageView.builder(
@@ -122,141 +116,85 @@ class _ReaderScreenState extends State<ReaderScreen> {
         },
         itemBuilder: (context, index) {
           final hymn = widget.hymns[index];
-          return _buildHymnContent(context, hymn, colorScheme, fontSize);
+          return _buildHymnContent(hymn, colorScheme, fontSize);
         },
       ),
     );
   }
 
   Widget _buildHymnContent(
-    BuildContext context,
     Hymn hymn,
     ColorScheme colorScheme,
     double fontSize,
   ) {
+    final subtitleParts = <String>[
+      hymn.category,
+      if (hymn.frenchEquivalent != null) 'H&L #${hymn.frenchEquivalent}',
+    ];
+
     return SingleChildScrollView(
-      padding: const EdgeInsets.fromLTRB(20, 16, 20, 48),
+      padding: const EdgeInsets.fromLTRB(24, 12, 24, 56),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           Text(
-            hymn.title,
-            style: Theme.of(
-              context,
-            ).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold),
+            hymn.number,
+            textAlign: TextAlign.center,
+            style: AppTheme.serifStyle(
+              fontSize: 44,
+              fontWeight: FontWeight.w700,
+              color: colorScheme.secondary,
+              height: 1.0,
+            ),
           ),
           const SizedBox(height: 10),
-          Wrap(
-            spacing: 8,
-            runSpacing: 6,
-            children: [
-              Chip(
-                label: Text(hymn.category),
-                visualDensity: VisualDensity.compact,
-              ),
-              if (hymn.frenchEquivalent != null)
-                Chip(
-                  avatar: const Icon(Icons.translate, size: 16),
-                  label: Text('H&L Français #${hymn.frenchEquivalent}'),
-                  visualDensity: VisualDensity.compact,
-                ),
-            ],
+          Text(
+            hymn.title,
+            textAlign: TextAlign.center,
+            style: AppTheme.serifStyle(
+              fontSize: 25,
+              fontWeight: FontWeight.w700,
+              color: colorScheme.onSurface,
+              height: 1.25,
+            ),
           ),
-          const Divider(height: 32),
+          const SizedBox(height: 8),
+          Text(
+            subtitleParts.join(' · '),
+            textAlign: TextAlign.center,
+            style: AppTheme.serifStyle(
+              fontSize: 14,
+              fontStyle: FontStyle.italic,
+              color: colorScheme.onSurfaceVariant,
+            ),
+          ),
+          const SizedBox(height: 34),
           for (final stanza in hymn.stanzas) ...[
-            _buildStanza(stanza, colorScheme, fontSize),
-            const SizedBox(height: 24),
+            Text(
+              stanza.text,
+              textAlign: TextAlign.center,
+              style: AppTheme.serifStyle(
+                fontSize: fontSize,
+                color: colorScheme.onSurface,
+                height: 1.75,
+              ),
+            ),
+            const SizedBox(height: 28),
             if (stanza.number == 1 && hymn.chorus != null) ...[
-              _buildChorus(hymn.chorus!, colorScheme, fontSize),
-              const SizedBox(height: 24),
+              Text(
+                hymn.chorus!,
+                textAlign: TextAlign.center,
+                style: AppTheme.serifStyle(
+                  fontSize: fontSize,
+                  fontStyle: FontStyle.italic,
+                  color: colorScheme.onSurface,
+                  height: 1.75,
+                ),
+              ),
+              const SizedBox(height: 28),
             ],
           ],
         ],
-      ),
-    );
-  }
-
-  Widget _buildStanza(Stanza stanza, ColorScheme colorScheme, double fontSize) {
-    return IntrinsicHeight(
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          SizedBox(
-            width: 28,
-            child: Column(
-              children: [
-                Container(
-                  width: 26,
-                  height: 26,
-                  alignment: Alignment.center,
-                  margin: const EdgeInsets.only(top: 3),
-                  decoration: BoxDecoration(
-                    color: colorScheme.primary,
-                    shape: BoxShape.circle,
-                  ),
-                  child: Text(
-                    '${stanza.number}',
-                    style: const TextStyle(
-                      fontWeight: FontWeight.w700,
-                      fontSize: 13,
-                      color: Colors.white,
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 6),
-                Expanded(
-                  child: Container(
-                    width: 1.5,
-                    decoration: BoxDecoration(
-                      color: colorScheme.primary.withValues(alpha: 0.35),
-                      borderRadius: BorderRadius.circular(1),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Text(
-              stanza.text,
-              style: TextStyle(fontSize: fontSize, height: 1.65),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildChorus(String chorus, ColorScheme colorScheme, double fontSize) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-      child: SizedBox(
-        width: double.infinity,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            Text(
-              'REFRAIN',
-              style: TextStyle(
-                fontSize: 11,
-                fontWeight: FontWeight.w700,
-                letterSpacing: 1.5,
-                color: colorScheme.primary,
-              ),
-            ),
-            const SizedBox(height: 8),
-            Text(
-              chorus,
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                fontSize: fontSize,
-                fontStyle: FontStyle.italic,
-                height: 1.65,
-              ),
-            ),
-          ],
-        ),
       ),
     );
   }
@@ -290,9 +228,10 @@ class _ReaderAppearanceSheet extends StatelessWidget {
             ),
             Text(
               'Taille du texte',
-              style: Theme.of(
-                context,
-              ).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.bold),
+              style: AppTheme.serifStyle(
+                fontSize: 15,
+                fontWeight: FontWeight.w700,
+              ),
             ),
             const SizedBox(height: 10),
             Row(
@@ -340,9 +279,10 @@ class _ReaderAppearanceSheet extends StatelessWidget {
             const SizedBox(height: 20),
             Text(
               'Thème de lecture',
-              style: Theme.of(
-                context,
-              ).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.bold),
+              style: AppTheme.serifStyle(
+                fontSize: 15,
+                fontWeight: FontWeight.w700,
+              ),
             ),
             const SizedBox(height: 10),
             SizedBox(
