@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
+import '../../core/theme/app_theme.dart';
 import '../../data/models/hymn_model.dart';
+import '../../providers/settings_provider.dart';
 
 class ReaderScreen extends StatefulWidget {
   final List<Hymn> hymns;
@@ -57,15 +60,31 @@ class _ReaderScreenState extends State<ReaderScreen> {
     }
   }
 
+  void _openAppearanceSheet() {
+    showModalBottomSheet<void>(
+      context: context,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      ),
+      builder: (_) => const _ReaderAppearanceSheet(),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final currentHymn = widget.hymns[_currentIndex];
     final colorScheme = Theme.of(context).colorScheme;
+    final fontSize = context.watch<SettingsProvider>().fontSize;
 
     return Scaffold(
       appBar: AppBar(
         title: Text('Cantique ${currentHymn.number}'),
         actions: [
+          IconButton(
+            tooltip: 'Apparence et taille du texte',
+            onPressed: _openAppearanceSheet,
+            icon: const Icon(Icons.text_fields),
+          ),
           IconButton(
             tooltip: 'Cantique précédent',
             onPressed: _currentIndex > 0
@@ -92,7 +111,7 @@ class _ReaderScreenState extends State<ReaderScreen> {
         },
         itemBuilder: (context, index) {
           final hymn = widget.hymns[index];
-          return _buildHymnContent(context, hymn, colorScheme);
+          return _buildHymnContent(context, hymn, colorScheme, fontSize);
         },
       ),
     );
@@ -102,6 +121,7 @@ class _ReaderScreenState extends State<ReaderScreen> {
     BuildContext context,
     Hymn hymn,
     ColorScheme colorScheme,
+    double fontSize,
   ) {
     return SingleChildScrollView(
       padding: const EdgeInsets.fromLTRB(20, 16, 20, 40),
@@ -133,10 +153,10 @@ class _ReaderScreenState extends State<ReaderScreen> {
           ),
           const Divider(height: 32),
           for (final stanza in hymn.stanzas) ...[
-            _buildStanza(stanza, colorScheme),
+            _buildStanza(stanza, colorScheme, fontSize),
             const SizedBox(height: 20),
             if (stanza.number == 1 && hymn.chorus != null) ...[
-              _buildChorus(hymn.chorus!, colorScheme),
+              _buildChorus(hymn.chorus!, colorScheme, fontSize),
               const SizedBox(height: 20),
             ],
           ],
@@ -145,7 +165,7 @@ class _ReaderScreenState extends State<ReaderScreen> {
     );
   }
 
-  Widget _buildStanza(Stanza stanza, ColorScheme colorScheme) {
+  Widget _buildStanza(Stanza stanza, ColorScheme colorScheme, double fontSize) {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -170,14 +190,14 @@ class _ReaderScreenState extends State<ReaderScreen> {
         Expanded(
           child: Text(
             stanza.text,
-            style: const TextStyle(fontSize: 18, height: 1.6),
+            style: TextStyle(fontSize: fontSize, height: 1.6),
           ),
         ),
       ],
     );
   }
 
-  Widget _buildChorus(String chorus, ColorScheme colorScheme) {
+  Widget _buildChorus(String chorus, ColorScheme colorScheme, double fontSize) {
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(16),
@@ -201,13 +221,129 @@ class _ReaderScreenState extends State<ReaderScreen> {
           const SizedBox(height: 6),
           Text(
             chorus,
-            style: const TextStyle(
-              fontSize: 18,
+            style: TextStyle(
+              fontSize: fontSize,
               fontStyle: FontStyle.italic,
               height: 1.6,
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+class _ReaderAppearanceSheet extends StatelessWidget {
+  const _ReaderAppearanceSheet();
+
+  @override
+  Widget build(BuildContext context) {
+    final settings = context.watch<SettingsProvider>();
+    final colorScheme = Theme.of(context).colorScheme;
+
+    return SafeArea(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Center(
+              child: Container(
+                width: 40,
+                height: 4,
+                margin: const EdgeInsets.only(bottom: 16),
+                decoration: BoxDecoration(
+                  color: colorScheme.outlineVariant,
+                  borderRadius: BorderRadius.circular(2),
+                ),
+              ),
+            ),
+            Text(
+              'Taille du texte',
+              style: Theme.of(
+                context,
+              ).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.bold),
+            ),
+            const SizedBox(height: 10),
+            Row(
+              children: [
+                Expanded(
+                  child: OutlinedButton(
+                    onPressed: settings.canDecreaseFont
+                        ? settings.decreaseFontSize
+                        : null,
+                    child: const Text(
+                      'A-',
+                      style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  child: Text(
+                    '${settings.fontSize.toInt()} pt',
+                    style: const TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ),
+                Expanded(
+                  child: OutlinedButton(
+                    onPressed: settings.canIncreaseFont
+                        ? settings.increaseFontSize
+                        : null,
+                    child: const Text(
+                      'A+',
+                      style: TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 20),
+            Text(
+              'Thème de lecture',
+              style: Theme.of(
+                context,
+              ).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.bold),
+            ),
+            const SizedBox(height: 10),
+            SizedBox(
+              width: double.infinity,
+              child: SegmentedButton<AppThemeMode>(
+                segments: const [
+                  ButtonSegment(
+                    value: AppThemeMode.light,
+                    icon: Icon(Icons.light_mode_outlined),
+                    label: Text('Clair'),
+                  ),
+                  ButtonSegment(
+                    value: AppThemeMode.sepia,
+                    icon: Icon(Icons.auto_stories_outlined),
+                    label: Text('Sépia'),
+                  ),
+                  ButtonSegment(
+                    value: AppThemeMode.dark,
+                    icon: Icon(Icons.dark_mode_outlined),
+                    label: Text('Sombre'),
+                  ),
+                ],
+                selected: {settings.themeMode},
+                onSelectionChanged: (selection) {
+                  settings.setThemeMode(selection.first);
+                },
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

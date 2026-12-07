@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'core/theme/app_theme.dart';
 import 'providers/hymn_provider.dart';
+import 'providers/settings_provider.dart';
 import 'ui/screens/main_shell.dart';
 
 void main() {
@@ -12,16 +14,22 @@ class DeftereGimmeApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ChangeNotifierProvider(
-      create: (_) => HymnProvider()..loadHymns(),
-      child: MaterialApp(
-        title: 'Deftere Gimɗi',
-        debugShowCheckedModeBanner: false,
-        theme: ThemeData(
-          colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF1B4D3E)),
-          useMaterial3: true,
+    return MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (_) => HymnProvider()..loadHymns()),
+        ChangeNotifierProvider(
+          create: (_) => SettingsProvider()..loadSettings(),
         ),
-        home: const MainShell(),
+      ],
+      child: Consumer<SettingsProvider>(
+        builder: (context, settings, _) {
+          return MaterialApp(
+            title: 'Deftere Gimɗi',
+            debugShowCheckedModeBanner: false,
+            theme: AppTheme.getTheme(settings.themeMode),
+            home: const MainShell(),
+          );
+        },
       ),
     );
   }
