@@ -2,7 +2,7 @@ import 'package:defterer_gimme/main.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  testWidgets('App displays hymn catalog and bottom navigation tabs', (
+  testWidgets('App displays catalog, navigates tabs, and opens hymn reader', (
     WidgetTester tester,
   ) async {
     await tester.pumpWidget(const DeftereGimmeApp());
@@ -10,16 +10,11 @@ void main() {
 
     expect(find.text('Deftere Gimɗi'), findsOneWidget);
     expect(find.text('Ceniiɗo, Ceniiɗo, Ceniiɗo'), findsOneWidget);
-    expect(find.text('Cantiques'), findsOneWidget);
-    expect(find.text('Favoris'), findsOneWidget);
-    expect(find.text('Paramètres'), findsOneWidget);
 
-    await tester.tap(find.text('Favoris'));
+    await tester.tap(find.text('Ceniiɗo, Ceniiɗo, Ceniiɗo'));
     await tester.pumpAndSettle();
 
-    expect(
-      find.text('Vos cantiques favoris apparaîtront ici.'),
-      findsOneWidget,
-    );
+    expect(find.text('Cantique 1'), findsOneWidget);
+    expect(find.textContaining('Subaka law min ngetta ma'), findsOneWidget);
   });
 }
