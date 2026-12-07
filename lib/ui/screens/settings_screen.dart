@@ -1,3 +1,4 @@
+import '../widgets/about_developer_section.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../core/theme/app_theme.dart';
@@ -143,6 +144,9 @@ class SettingsScreen extends StatelessWidget {
               style: TextStyle(color: colorScheme.onSurfaceVariant),
             ),
           ),
+
+          const SizedBox(height: 28),
+          const AboutDeveloperSection(),
         ],
       ),
     );
