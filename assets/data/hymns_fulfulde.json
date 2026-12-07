@@ -1,0 +1,52 @@
+[
+  {
+    "id": 1,
+    "number": "1",
+    "title": "Ceniiɗo, Ceniiɗo, Ceniiɗo",
+    "category": "Mawnugo Allah",
+    "french_equivalent": 1,
+    "stanzas": [
+      {
+        "number": 1,
+        "text": "Ceniiɗo, Ceniiɗo, Ceniiɗo, Allah baawɗo fuu!\nSubaka law min ngetta ma, min mawnina innde ma;\nCeniiɗo, Ceniiɗo, Ceniiɗo, Laamɗo yurmeende,\nAllah gooto nder tato, tedduɗo abada."
+      },
+      {
+        "number": 2,
+        "text": "Ceniiɗo, Ceniiɗo, Ceniiɗo, malayka'en fuu\nNgoni dow koromwal ma, ɓe cujidana ma;\nUjunere e ujunere ɓe mawnina ma,\nA wonno, a woni, a laatoto abada."
+      }
+    ],
+    "chorus": null
+  },
+  {
+    "id": 2,
+    "number": "2",
+    "title": "Mawnine Allah, Tagɗo men",
+    "category": "Mawnugo Allah",
+    "french_equivalent": 2,
+    "stanzas": [
+      {
+        "number": 1,
+        "text": "Mawnine Allah, Tagɗo men,\nHokkoowo barkaaji fuu;\nMawnine mo dow lesdi fuu,\nMawnine mo dow asama."
+      }
+    ],
+    "chorus": "Mawnine Baaba e Ɓiɗɗo,\nE Ruuhu Ceniiɗo boo,\nHaa abada abadin.\nAmiina!"
+  },
+  {
+    "id": 3,
+    "number": "3",
+    "title": "Yeesu woni Soobaajo men",
+    "category": "Do'a e Koolol",
+    "french_equivalent": 267,
+    "stanzas": [
+      {
+        "number": 1,
+        "text": "Yeesu woni Soobaajo men,\nO roondoto hakke men;\nKo barka mawɗo nootugo\nFuu ko men mari haa Allah!"
+      },
+      {
+        "number": 2,
+        "text": "Torraaji e jarribooji\nNaa ɓe ngari dow maada?\nTaa mettina ɓernde maada,\nEftu fuu haa Yeesu nder do'a."
+      }
+    ],
+    "chorus": null
+  }
+]
