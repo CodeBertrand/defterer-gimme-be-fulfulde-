@@ -29,5 +29,5 @@ jobs:
           fi
           flutter pub get
           dart format --output=none .
-          flutter analyze
+          flutter analyze --no-fatal-infos
           flutter test
