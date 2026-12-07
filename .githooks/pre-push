@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+
+protected_branch='main'
+current_branch=$(git symbolic-ref HEAD | sed -e 's,.*/\(.*\),\1,')
+
+if [ "$current_branch" = "$protected_branch" ]; then
+  echo "🚫 [ERREUR] Push direct sur '$protected_branch' interdit !"
+  echo "👉 Passe par une branche feature/* -> PR vers 'develop' -> PR vers 'main'."
+  exit 1
+fi
+
+exit 0
