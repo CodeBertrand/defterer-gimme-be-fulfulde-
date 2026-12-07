@@ -4,12 +4,14 @@ import '../../data/models/hymn_model.dart';
 class HymnTile extends StatelessWidget {
   final Hymn hymn;
   final String? matchingSnippet;
+  final bool isFavorite;
   final VoidCallback? onTap;
 
   const HymnTile({
     super.key,
     required this.hymn,
     this.matchingSnippet,
+    this.isFavorite = false,
     this.onTap,
   });
 
@@ -69,8 +71,15 @@ class HymnTile extends StatelessWidget {
           ],
         ),
       ),
-      trailing: hymn.frenchEquivalent != null
-          ? Container(
+      trailing: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (isFavorite) ...[
+            Icon(Icons.favorite, size: 18, color: colorScheme.primary),
+            const SizedBox(width: 8),
+          ],
+          if (hymn.frenchEquivalent != null)
+            Container(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
               decoration: BoxDecoration(
                 color: colorScheme.surfaceContainerHighest,
@@ -85,7 +94,10 @@ class HymnTile extends StatelessWidget {
                 ),
               ),
             )
-          : const Icon(Icons.chevron_right),
+          else
+            const Icon(Icons.chevron_right),
+        ],
+      ),
     );
   }
 }

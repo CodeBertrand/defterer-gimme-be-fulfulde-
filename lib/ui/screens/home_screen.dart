@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../data/models/hymn_model.dart';
+import '../../providers/favorites_provider.dart';
 import '../../providers/hymn_provider.dart';
 import '../widgets/fulfulde_keyboard_bar.dart';
 import '../widgets/hymn_tile.dart';
@@ -54,6 +55,7 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     final provider = context.watch<HymnProvider>();
+    final favorites = context.watch<FavoritesProvider>();
     final displayedHymns = provider.filteredHymns;
 
     return Scaffold(
@@ -98,7 +100,9 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
           if (provider.searchQuery.isNotEmpty || _isSearchFocused)
             _buildScopeSelector(provider),
-          Expanded(child: _buildList(context, provider, displayedHymns)),
+          Expanded(
+            child: _buildList(context, provider, favorites, displayedHymns),
+          ),
           if (_isSearchFocused)
             FulfuldeKeyboardBar(
               controller: _searchController,
@@ -153,6 +157,7 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget _buildList(
     BuildContext context,
     HymnProvider provider,
+    FavoritesProvider favorites,
     List<Hymn> displayedHymns,
   ) {
     if (provider.isLoading) {
@@ -183,6 +188,7 @@ class _HomeScreenState extends State<HomeScreen> {
         return HymnTile(
           hymn: hymn,
           matchingSnippet: provider.getMatchingSnippet(hymn),
+          isFavorite: favorites.isFavorite(hymn),
           onTap: () {
             _searchFocusNode.unfocus();
             Navigator.of(context).push(
