@@ -10,7 +10,7 @@ void main() {
 
     expect(hymns, isNotEmpty);
     expect(hymns.first.number, '1');
-    expect(hymns.first.title, contains('Ceniiɗo'));
+    expect(hymns.first.title, contains('Yesu'));
     expect(hymns[1].chorus, isNotNull);
   });
 }
