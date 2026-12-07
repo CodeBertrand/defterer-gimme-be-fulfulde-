@@ -5,93 +5,86 @@ enum AppThemeMode { light, sepia, dark }
 class AppTheme {
   const AppTheme._();
 
-  static const Color emeraldPrimary = Color(0xFF0E6B40);
-  static const Color emeraldDark = Color(0xFF094B2C);
-  static const Color emeraldVibrant = Color(0xFF158A54);
+  static const String serifFont = 'Georgia';
+  static const List<String> serifFallback = ['Times New Roman', 'serif'];
+
+  static const Color paperBackground = Color(0xFFF7F5F0);
+  static const Color paperSurface = Color(0xFFFFFFFF);
+  static const Color paperBorder = Color(0xFFE4E0D8);
+  static const Color inkPrimary = Color(0xFF191A19);
+  static const Color inkMuted = Color(0xFF6E716D);
+  static const Color slateNumber = Color(0xFF1A5676);
+
+  static TextStyle serifStyle({
+    double? fontSize,
+    FontWeight? fontWeight,
+    FontStyle? fontStyle,
+    Color? color,
+    double? height,
+    double? letterSpacing,
+  }) {
+    return TextStyle(
+      fontFamily: serifFont,
+      fontFamilyFallback: serifFallback,
+      fontSize: fontSize,
+      fontWeight: fontWeight,
+      fontStyle: fontStyle,
+      color: color,
+      height: height,
+      letterSpacing: letterSpacing,
+    );
+  }
 
   static ThemeData getTheme(AppThemeMode mode) {
     switch (mode) {
       case AppThemeMode.light:
-        const lightBg = Color(0xFFF7F8F7);
-        const lightSurface = Color(0xFFFFFFFF);
-        const lightInk = Color(0xFF121816);
-        const lightMuted = Color(0xFF5A6561);
-
         final base = ColorScheme.fromSeed(
-          seedColor: emeraldPrimary,
+          seedColor: slateNumber,
           brightness: Brightness.light,
         );
 
         return ThemeData(
           useMaterial3: true,
           brightness: Brightness.light,
-          scaffoldBackgroundColor: lightBg,
+          scaffoldBackgroundColor: paperBackground,
+          dividerColor: paperBorder,
           colorScheme: base.copyWith(
-            primary: emeraldPrimary,
+            primary: inkPrimary,
             onPrimary: Colors.white,
-            primaryContainer: emeraldPrimary,
-            onPrimaryContainer: Colors.white,
-            secondary: emeraldDark,
+            secondary: slateNumber,
             onSecondary: Colors.white,
-            secondaryContainer: const Color(0xFFE4ECE8),
-            onSecondaryContainer: lightInk,
-            surface: lightBg,
-            onSurface: lightInk,
-            onSurfaceVariant: lightMuted,
-            surfaceContainerHighest: const Color(0xFFEBEEEC),
-            outlineVariant: const Color(0xFFD5DDD9),
+            primaryContainer: inkPrimary,
+            onPrimaryContainer: Colors.white,
+            secondaryContainer: const Color(0xFFEBE8E0),
+            onSecondaryContainer: inkPrimary,
+            surface: paperBackground,
+            onSurface: inkPrimary,
+            onSurfaceVariant: inkMuted,
+            surfaceContainerHighest: paperSurface,
+            outlineVariant: paperBorder,
           ),
-          appBarTheme: const AppBarTheme(
-            backgroundColor: lightBg,
-            foregroundColor: lightInk,
+          appBarTheme: AppBarTheme(
+            backgroundColor: paperBackground,
+            foregroundColor: inkPrimary,
             elevation: 0,
             scrolledUnderElevation: 0,
-            titleTextStyle: TextStyle(
-              color: lightInk,
-              fontSize: 22,
+            titleTextStyle: serifStyle(
+              color: inkPrimary,
+              fontSize: 19,
               fontWeight: FontWeight.w700,
-              letterSpacing: -0.3,
             ),
-          ),
-          floatingActionButtonTheme: const FloatingActionButtonThemeData(
-            backgroundColor: emeraldPrimary,
-            foregroundColor: Colors.white,
-            elevation: 3,
-          ),
-          navigationBarTheme: NavigationBarThemeData(
-            backgroundColor: lightSurface,
-            elevation: 0,
-            indicatorColor: emeraldPrimary.withValues(alpha: 0.14),
-            iconTheme: WidgetStateProperty.resolveWith((states) {
-              if (states.contains(WidgetState.selected)) {
-                return const IconThemeData(color: emeraldPrimary);
-              }
-              return const IconThemeData(color: lightMuted);
-            }),
-            labelTextStyle: WidgetStateProperty.resolveWith((states) {
-              if (states.contains(WidgetState.selected)) {
-                return const TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w700,
-                  color: emeraldPrimary,
-                );
-              }
-              return const TextStyle(
-                fontSize: 12,
-                fontWeight: FontWeight.w500,
-                color: lightMuted,
-              );
-            }),
           ),
         );
 
       case AppThemeMode.sepia:
-        const sepiaBackground = Color(0xFFF6EFE0);
-        const sepiaSurface = Color(0xFFEDE2CC);
-        const sepiaInk = Color(0xFF2E241B);
+        const sepiaBg = Color(0xFFF2E9D8);
+        const sepiaCard = Color(0xFFFAF4E8);
+        const sepiaBorder = Color(0xFFDFD3BC);
+        const sepiaInk = Color(0xFF2B2118);
+        const sepiaMuted = Color(0xFF6B5B4B);
         const sepiaAccent = Color(0xFF6E472B);
 
-        final baseScheme = ColorScheme.fromSeed(
+        final base = ColorScheme.fromSeed(
           seedColor: sepiaAccent,
           brightness: Brightness.light,
         );
@@ -99,44 +92,46 @@ class AppTheme {
         return ThemeData(
           useMaterial3: true,
           brightness: Brightness.light,
-          scaffoldBackgroundColor: sepiaBackground,
-          colorScheme: baseScheme.copyWith(
-            primary: sepiaAccent,
-            onPrimary: Colors.white,
-            primaryContainer: sepiaAccent,
-            onPrimaryContainer: Colors.white,
-            secondaryContainer: const Color(0xFFE3D4B7),
+          scaffoldBackgroundColor: sepiaBg,
+          dividerColor: sepiaBorder,
+          colorScheme: base.copyWith(
+            primary: sepiaInk,
+            onPrimary: sepiaCard,
+            secondary: sepiaAccent,
+            onSecondary: Colors.white,
+            primaryContainer: sepiaInk,
+            onPrimaryContainer: sepiaCard,
+            secondaryContainer: const Color(0xFFE6D9C2),
             onSecondaryContainer: sepiaInk,
-            surface: sepiaBackground,
+            surface: sepiaBg,
             onSurface: sepiaInk,
-            onSurfaceVariant: const Color(0xFF5C4B3B),
-            surfaceContainerHighest: sepiaSurface,
-            outlineVariant: const Color(0xFFD5C4A6),
+            onSurfaceVariant: sepiaMuted,
+            surfaceContainerHighest: sepiaCard,
+            outlineVariant: sepiaBorder,
           ),
-          appBarTheme: const AppBarTheme(
-            backgroundColor: sepiaBackground,
+          appBarTheme: AppBarTheme(
+            backgroundColor: sepiaBg,
             foregroundColor: sepiaInk,
             elevation: 0,
             scrolledUnderElevation: 0,
-          ),
-          floatingActionButtonTheme: const FloatingActionButtonThemeData(
-            backgroundColor: sepiaAccent,
-            foregroundColor: Colors.white,
-          ),
-          navigationBarTheme: const NavigationBarThemeData(
-            backgroundColor: sepiaSurface,
-            indicatorColor: Color(0xFFD9C39E),
+            titleTextStyle: serifStyle(
+              color: sepiaInk,
+              fontSize: 19,
+              fontWeight: FontWeight.w700,
+            ),
           ),
         );
 
       case AppThemeMode.dark:
-        const darkBg = Color(0xFF0D1311);
-        const darkSurface = Color(0xFF151E1B);
-        const darkInk = Color(0xFFF1F5F3);
-        const darkMuted = Color(0xFF94A39D);
+        const darkBg = Color(0xFF121312);
+        const darkCard = Color(0xFF1B1D1B);
+        const darkBorder = Color(0xFF2B2E2B);
+        const darkInk = Color(0xFFF2F0EA);
+        const darkMuted = Color(0xFF969892);
+        const darkBlue = Color(0xFF6BA8C9);
 
-        final baseDark = ColorScheme.fromSeed(
-          seedColor: emeraldVibrant,
+        final base = ColorScheme.fromSeed(
+          seedColor: darkBlue,
           brightness: Brightness.dark,
         );
 
@@ -144,33 +139,32 @@ class AppTheme {
           useMaterial3: true,
           brightness: Brightness.dark,
           scaffoldBackgroundColor: darkBg,
-          colorScheme: baseDark.copyWith(
-            primary: emeraldVibrant,
-            onPrimary: Colors.white,
-            primaryContainer: emeraldPrimary,
-            onPrimaryContainer: Colors.white,
-            secondaryContainer: const Color(0xFF1E2B27),
+          dividerColor: darkBorder,
+          colorScheme: base.copyWith(
+            primary: darkInk,
+            onPrimary: darkBg,
+            secondary: darkBlue,
+            onSecondary: darkBg,
+            primaryContainer: darkInk,
+            onPrimaryContainer: darkBg,
+            secondaryContainer: const Color(0xFF242724),
             onSecondaryContainer: darkInk,
             surface: darkBg,
             onSurface: darkInk,
             onSurfaceVariant: darkMuted,
-            surfaceContainerHighest: const Color(0xFF1B2622),
-            outlineVariant: const Color(0xFF2A3833),
+            surfaceContainerHighest: darkCard,
+            outlineVariant: darkBorder,
           ),
-          appBarTheme: const AppBarTheme(
+          appBarTheme: AppBarTheme(
             backgroundColor: darkBg,
             foregroundColor: darkInk,
             elevation: 0,
             scrolledUnderElevation: 0,
-          ),
-          floatingActionButtonTheme: const FloatingActionButtonThemeData(
-            backgroundColor: emeraldVibrant,
-            foregroundColor: Colors.white,
-          ),
-          navigationBarTheme: NavigationBarThemeData(
-            backgroundColor: darkSurface,
-            elevation: 0,
-            indicatorColor: emeraldVibrant.withValues(alpha: 0.22),
+            titleTextStyle: serifStyle(
+              color: darkInk,
+              fontSize: 19,
+              fontWeight: FontWeight.w700,
+            ),
           ),
         );
     }
