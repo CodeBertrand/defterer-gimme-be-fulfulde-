@@ -4,6 +4,7 @@ import '../../data/models/hymn_model.dart';
 import '../../providers/hymn_provider.dart';
 import '../widgets/fulfulde_keyboard_bar.dart';
 import '../widgets/hymn_tile.dart';
+import '../widgets/numeric_jump_modal.dart';
 import 'reader_screen.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -38,6 +39,18 @@ class _HomeScreenState extends State<HomeScreen> {
     });
   }
 
+  void _openNumericJumpModal(List<Hymn> allHymns) {
+    _searchFocusNode.unfocus();
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      ),
+      builder: (_) => NumericJumpModal(hymns: allHymns),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final provider = context.watch<HymnProvider>();
@@ -45,6 +58,13 @@ class _HomeScreenState extends State<HomeScreen> {
 
     return Scaffold(
       appBar: AppBar(title: const Text('Deftere Gimɗi'), centerTitle: false),
+      floatingActionButton: provider.hymns.isNotEmpty
+          ? FloatingActionButton(
+              tooltip: 'Accès rapide par numéro',
+              onPressed: () => _openNumericJumpModal(provider.hymns),
+              child: const Icon(Icons.dialpad),
+            )
+          : null,
       body: Column(
         children: [
           Padding(
