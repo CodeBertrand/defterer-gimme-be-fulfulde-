@@ -3,9 +3,15 @@ import '../../data/models/hymn_model.dart';
 
 class HymnTile extends StatelessWidget {
   final Hymn hymn;
+  final String? matchingSnippet;
   final VoidCallback? onTap;
 
-  const HymnTile({super.key, required this.hymn, this.onTap});
+  const HymnTile({
+    super.key,
+    required this.hymn,
+    this.matchingSnippet,
+    this.onTap,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -37,9 +43,30 @@ class HymnTile extends StatelessWidget {
       ),
       subtitle: Padding(
         padding: const EdgeInsets.only(top: 4),
-        child: Text(
-          hymn.category,
-          style: TextStyle(fontSize: 13, color: colorScheme.onSurfaceVariant),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              hymn.category,
+              style: TextStyle(
+                fontSize: 13,
+                color: colorScheme.onSurfaceVariant,
+              ),
+            ),
+            if (matchingSnippet != null) ...[
+              const SizedBox(height: 2),
+              Text(
+                '« $matchingSnippet »',
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontSize: 12,
+                  fontStyle: FontStyle.italic,
+                  color: colorScheme.primary,
+                ),
+              ),
+            ],
+          ],
         ),
       ),
       trailing: hymn.frenchEquivalent != null
