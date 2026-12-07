@@ -18,24 +18,37 @@ class HymnTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
+    final badgeStart = colorScheme.primary;
+    final badgeEnd = Color.lerp(colorScheme.primary, Colors.black, 0.28)!;
 
     return ListTile(
       onTap: onTap,
-      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 7),
       leading: Container(
-        width: 48,
-        height: 48,
+        width: 46,
+        height: 46,
         alignment: Alignment.center,
         decoration: BoxDecoration(
-          color: colorScheme.primaryContainer,
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [badgeStart, badgeEnd],
+          ),
           borderRadius: BorderRadius.circular(12),
+          boxShadow: [
+            BoxShadow(
+              color: badgeStart.withValues(alpha: 0.25),
+              blurRadius: 6,
+              offset: const Offset(0, 2),
+            ),
+          ],
         ),
         child: Text(
           hymn.number,
-          style: TextStyle(
-            fontWeight: FontWeight.bold,
+          style: const TextStyle(
+            fontWeight: FontWeight.w700,
             fontSize: 16,
-            color: colorScheme.onPrimaryContainer,
+            color: Colors.white,
           ),
         ),
       ),
@@ -44,7 +57,7 @@ class HymnTile extends StatelessWidget {
         style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 16),
       ),
       subtitle: Padding(
-        padding: const EdgeInsets.only(top: 4),
+        padding: const EdgeInsets.only(top: 3),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -71,33 +84,9 @@ class HymnTile extends StatelessWidget {
           ],
         ),
       ),
-      trailing: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          if (isFavorite) ...[
-            Icon(Icons.favorite, size: 18, color: colorScheme.primary),
-            const SizedBox(width: 8),
-          ],
-          if (hymn.frenchEquivalent != null)
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-              decoration: BoxDecoration(
-                color: colorScheme.surfaceContainerHighest,
-                borderRadius: BorderRadius.circular(8),
-              ),
-              child: Text(
-                'H&L ${hymn.frenchEquivalent}',
-                style: TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w500,
-                  color: colorScheme.onSurfaceVariant,
-                ),
-              ),
-            )
-          else
-            const Icon(Icons.chevron_right),
-        ],
-      ),
+      trailing: isFavorite
+          ? Icon(Icons.favorite, size: 18, color: colorScheme.primary)
+          : null,
     );
   }
 }
